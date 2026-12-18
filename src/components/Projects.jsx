@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
+import TiltCard from './TiltCard';
+import SectionHeading from './SectionHeading';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -7,13 +9,14 @@ export default function Projects() {
   const projects = [
     {
       id: 'docgen',
-      title: 'Clinical Document Generation Engine',
-      subtitle: 'DocGenAI • Saama Technologies',
+      title: 'DocGenAI — Clinical Document Intelligence Engine',
+      subtitle: 'Saama Technologies',
       category: 'FastAPI & AI Integration',
-      desc: 'High-performance REST API platform streamlining clinical trial protocol creation and Clinical Study Reports (CSR) through AI-driven prompt execution and multi-tenant isolation.',
+      desc: 'A production FastAPI platform that uses LLMs to draft clinical trial protocols and Clinical Study Reports (CSRs), cutting medical writing turnaround time. Built with dynamic Jinja SQL query generation, multi-tenant data isolation, and full RBAC — deployed as Dockerized microservices with automated audit logging for regulatory compliance.',
       tech: ['FastAPI', 'Python', 'Jinja SQL', 'PostgreSQL', 'Docker'],
       details: [
-        'Dynamic SQL query generation using Jinja SQL for flexible data retrieval.',
+        'LLM-powered document generation for clinical protocols and CSRs with engineered prompts and structured output.',
+        'Dynamic SQL query generation using Jinja SQL for flexible, tenant-scoped data retrieval.',
         'Tenant-based data isolation and robust Role-Based Access Control (RBAC).',
         'Automated audit trail logging for all CRUD operations ensuring regulatory compliance.',
         'Comprehensive unit and integration test coverage achieving high reliability.'
@@ -21,29 +24,27 @@ export default function Projects() {
     },
     {
       id: 'scale',
-      title: 'Multi-Source Clinical Data Ingestion Platform',
-      subtitle: 'SCALE • Saama Technologies',
+      title: 'SCALE — Unified Clinical Data Ingestion Platform',
+      subtitle: 'Saama Technologies',
       category: 'Data Pipeline & Orchestration',
-      desc: 'Scalable ingestion platform featuring custom adapters for Oracle Inform EDC, Veeva CTMS, and REDCap Cloud, orchestrated reliably via Apache Airflow DAGs.',
+      desc: 'A scalable clinical data ingestion platform that unifies fragmented EDC and CTMS sources into analytics-ready datasets. Custom Python adapters pull data from Oracle Inform EDC, Veeva CTMS/EDC, REDCap Cloud, Medrio, and IBM CD — orchestrated through Apache Airflow DAGs with Source-to-Target Mappings (STTM), landing in S3 and Amazon Redshift.',
       tech: ['Apache Airflow', 'Python', 'Docker', 'AWS S3', 'Redshift'],
       details: [
         'Adapters Developed: IBM CD, Oracle Inform EDC, Veeva CTMS, Veeva EDC, REDCap Cloud, Medrio.',
-        'Implemented Directed Acyclic Graphs (DAGs) in Apache Airflow for robust task orchestration.',
-        'Applied Source-to-Target Mappings (STTM) on raw data for seamless transformations.',
-        'Containerized processing workflows using Docker and integrated with CI/CD deployment pipelines.'
+        'Implemented Directed Acyclic Graphs (DAGs) in Apache Airflow for robust task orchestration, retries, and failure alerting.',
+        'Applied Source-to-Target Mappings (STTM) on raw data for seamless transformations into analytics schemas.',
+        'Containerized processing workflows using Docker and integrated with CI/CD deployment pipelines.',
+        'Landed transformed data in AWS S3 and Amazon Redshift for downstream reporting and analysis.'
       ]
     }
   ];
 
   return (
-    <section id="projects" className="py-24 px-6 max-w-7xl mx-auto space-y-12">
-      <div className="text-center space-y-3">
-        <h2 className="text-3xl font-extrabold tracking-tight">Featured Engineering Projects</h2>
-        <p className="text-gray-600 dark:text-gray-400 font-light">Enterprise-grade systems engineered with precision and scalability.</p>
-      </div>
+    <section id="projects" className="py-20 lg:py-28 px-6 max-w-7xl mx-auto space-y-12">
+      <SectionHeading label="projects" title="Featured Engineering Projects" desc="Enterprise-grade systems engineered with precision and scalability." />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {projects.map((p) => (
-          <div key={p.id} className="bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 rounded-2xl p-8 space-y-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <TiltCard key={p.id} className="bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 rounded-2xl p-8 space-y-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-forest/10 dark:bg-accent/10 text-forest dark:text-accent text-xs font-mono font-semibold">{p.category}</span>
@@ -60,7 +61,7 @@ export default function Projects() {
             <button onClick={() => setSelectedProject(p)} className="w-full py-3 rounded-xl bg-forest text-offwhite dark:bg-accent dark:text-charcoal font-semibold text-sm hover:opacity-95 hover:scale-[1.02] transition-all duration-300">
               View Architecture & Details
             </button>
-          </div>
+          </TiltCard>
         ))}
       </div>
 

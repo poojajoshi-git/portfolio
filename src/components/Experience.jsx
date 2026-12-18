@@ -1,22 +1,22 @@
 import React from 'react';
 import { Briefcase, GraduationCap } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+import Reveal from './Reveal';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 bg-gray-50 dark:bg-darkcard/50 border-y border-gray-200 dark:border-gray-800 px-6">
+    <section id="experience" className="py-20 lg:py-28 bg-gray-50 dark:bg-darkcard/50 border-y border-gray-200 dark:border-gray-800 px-6">
       <div className="max-w-5xl mx-auto space-y-12">
-        <div className="text-center space-y-3">
-          <h2 className="text-3xl font-extrabold tracking-tight">Professional Experience</h2>
-          <p className="text-gray-600 dark:text-gray-400 font-light">Proven track record in senior engineering, data platforms, and clinical automation.</p>
-        </div>
+        <SectionHeading label="experience" title="Professional Experience" desc="Proven track record in senior engineering, data platforms, and clinical automation." />
         <div className="space-y-8 relative before:absolute before:inset-0 before:left-7 before:w-0.5 before:bg-gray-300 dark:before:bg-gray-700">
           
           {/* Role 1 */}
-          <div className="relative pl-14">
+          <Reveal delay={0}>
+          <div className="relative pl-12 sm:pl-14">
             <div className="absolute left-7 -translate-x-1/2 w-6 h-6 rounded-full bg-forest dark:bg-accent border-4 border-offwhite dark:border-darkbg flex items-center justify-center">
               <div className="w-2 h-2 rounded-full bg-white"></div>
             </div>
-            <div className="bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div className="bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xl font-bold">Senior Software Engineer</h3>
@@ -33,11 +33,13 @@ export default function Experience() {
               </ul>
             </div>
           </div>
+          </Reveal>
 
           {/* Role 2 */}
-          <div className="relative pl-14">
+          <Reveal delay={120}>
+          <div className="relative pl-12 sm:pl-14">
             <div className="absolute left-7 -translate-x-1/2 w-6 h-6 rounded-full bg-forest dark:bg-accent border-4 border-offwhite dark:border-darkbg"></div>
-            <div className="bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div className="bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xl font-bold">Software Engineer / Data Engineer</h3>
@@ -54,11 +56,13 @@ export default function Experience() {
               </ul>
             </div>
           </div>
+          </Reveal>
 
           {/* Role 3 */}
-          <div className="relative pl-14">
+          <Reveal delay={240}>
+          <div className="relative pl-12 sm:pl-14">
             <div className="absolute left-7 -translate-x-1/2 w-6 h-6 rounded-full bg-forest dark:bg-accent border-4 border-offwhite dark:border-darkbg"></div>
-            <div className="bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div className="bg-white dark:bg-darkcard p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 space-y-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xl font-bold">Software Engineering Intern</h3>
@@ -69,6 +73,7 @@ export default function Experience() {
               <p className="text-sm text-gray-600 dark:text-gray-400">Assisted in developing enterprise software modules, writing unit tests, and optimizing database queries.</p>
             </div>
           </div>
+          </Reveal>
 
         </div>
       </div>
